@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!--
+Fenix SRT Maker (Community Edition)
+Copyright (C) 2025 <Your Name or Org>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details. 
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+
+
+
+<title>SRT Lyrics Generator</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+        }
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        textarea#pasteInput {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            min-height: 100px;
+        }
+        .lyric-entry {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+        .lyric-entry textarea {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .lyric-entry select {
+            width: 48%;
+            margin: 5px 1%;
+            padding: 8px;
+            box-sizing: border-box;
+            display: inline-block;
+        }
+        .lyric-entry label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        #downloadLink {
+            display: none;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        #downloadLink:hover {
+            text-decoration: underline;
+        }
+    </style><style>
+
+  /* === Fenix Header (Open Source V3) === */
+  :root{
+    --top-banner-h: 28px;   /* thin black strip */
+    --main-header-h: 56px;  /* nav bar */
+  }
+  .fenix-top-banner {
+  position: fixed; inset: 0 auto auto 0;  height: var(--top-banner-h);  background: #000;  color: #fff;  width: 100%;  z-index: 80;  display: flex;  align-items: center;  gap: 10px;  padding: 0 12px;  font-size: 12px;  letter-spacing: .2px;  opacity: .96; }
+
+.fenix-top-banner a:link, .fenix-top-banner a:visited,
+.fenix-top-banner a:hover,
+.fenix-top-banner a:active {
+  text-decoration: none;
+}
+
+.fenix-top-banner .pill {
+  background: #111; border: 1px solid #2a2a2a;  padding: 2px 8px;  border-radius: 999px;  font-weight: 600;  color: #ddd;
+}
+
+/* First link: dark orange */
+.fenix-top-banner a:first-child {
+  color: #e67e22; 
+}
+
+  .fenix-header{
+    position: fixed; top: var(--top-banner-h); left:0; right:0; z-index: 80;
+    background:#0a0a0a; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .fenix-header .header-inner{
+    max-width:1200px; margin:0 auto; height: var(--main-header-h);
+    display:flex; align-items:center; justify-content:space-between; padding:0 12px;
+  }
+  .fenix-header .brand{
+    display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px;
+    color:#eaeaea; font-size:15px;
+  }
+  .fenix-header nav a{
+    color:#eaeaea; text-decoration:none; margin-left:16px; font-weight:500; font-size:14px;
+  }
+  .fenix-header nav a:hover{ text-decoration:underline; }
+
+  /* Nudge the fixed preview down below the header stack */
+  :root{ --sticky-top: calc(var(--top-banner-h) + var(--main-header-h) + 8px); }
+
+</style><style>
+/* Fixed header spacing */
+:root{ --top-banner-h: 28px; --main-header-h: 56px; }
+body{ padding-top: calc(var(--top-banner-h) + var(--main-header-h) + 16px) !important; }
+</style></head><body><div class="fenix-top-banner">
+<span><a href="https://fenixstudio.org/">FenixStudio.org</a></span>
+<span class="pill"><a href="https://github.com/FenixStudioAU">Fenix Github</a></span>
+<span class="pill"><a href="https://www.buymeacoffee.com/aihitfactory" style="color: #FFDD00; text-decoration: none; font-family: Cookie, cursive; font-size: 11px;">Buy me a coffee</a></span>
+</div><header class="fenix-header" role="banner">
+<div class="header-inner">
+<div class="brand">Fenix Mastering Tool - Open Source Edition</div>
+<nav aria-label="Primary">
+<a href="https://fenixstudio.org/">Home</a>
+<a href="https://visualizer.fenixstudio.org/">Visualizer</a>
+<a href="#">Tools</a>
+<a href="#">Help</a>
+</nav>
+</div>
+</header>
+<h1>SRT Lyrics Generator</h1>
+<div class="instructions">
+<h3>Instructions</h3>
+<p>This tool creates an SRT file for lyrics in the format:</p>
+<pre>
+1
+00:00:10,000 --&gt; 00:00:14,000
+When the night falls, shadows call
+        </pre>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Paste your lyrics into the textarea below (one lyric per line, e.g., from a Suno song).</li>
+<li>Click "Load Lyrics" to create a list of lyric entries with start times (5 seconds apart, starting at 00:10) and end times (start + 5 seconds).</li>
+<li>Adjust start and end times using the dropdowns (in MM:SS format, e.g., 00:05, 10:00, up to 10 minutes).</li>
+<li>Click "Add Another Line" to add more lyrics manually.</li>
+<li>Click "Generate SRT" to preview and download the SRT file.</li>
+</ol>
+<p><strong>Note:</strong> Empty lines are ignored. Ensure end time is after start time for valid SRT output.</p>
+</div>
+<form id="srtForm">
+<label>Paste Lyrics</label>
+<textarea id="pasteInput" placeholder="Paste lyrics here, one per line, e.g:\nWhen the night falls, shadows call\nWhispers in the dark, lighting up my spark"></textarea>
+<button id="loadLyrics" type="button">Load Lyrics</button>
+<div id="lyricEntries"></div>
+<button id="addLine" type="button">Add Another Line</button>
+<button type="submit">Generate SRT</button>
+</form>
+<div id="output"></div>
+<a id="downloadLink">Download lyrics.srt</a>
+
+<footer style="margin-top:24px;border-top:1px solid rgba(255,255,255,.08);padding:14px 0;color:#c9c9c9;"><div style="max-width:1200px;margin:0 auto;padding:0 12px;text-align:center;font-size:12px;opacity:.9;">© Fenix Studio • <a href="https://fenixstudio.org/" style="color:#c9c9c9;text-decoration:none;">FenixStudio.org</a></div></footer><script>
+        function formatTimeToMMSS(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function parseMMSS(timeStr) {
+            const [minutes, seconds] = timeStr.split(':').map(Number);
+            return minutes * 60 + seconds;
+        }
+
+        function formatTimeToSRT(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            const millis = Math.round((seconds % 1) * 1000);
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')},${String(millis).padStart(3, '0')}`;
+        }
+
+        function generateTimestampOptions(selectedSeconds) {
+            let options = '';
+            for (let i = 0; i <= 600; i += 0.5) { // Up to 10 minutes in 0.5s increments
+                const timeStr = formatTimeToMMSS(i);
+                options += `<option value="${i}" ${i === selectedSeconds ? 'selected' : ''}>${timeStr}</option>`;
+            }
+            return options;
+        }
+
+        function generateSRT(lyricsData) {
+            let srtContent = '';
+            lyricsData.forEach((entry, index) => {
+                if (entry.lyric && entry.start >= 0 && entry.end > entry.start) {
+                    srtContent += `${index + 1}\n`;
+                    srtContent += `${formatTimeToSRT(entry.start)} --> ${formatTimeToSRT(entry.end)}\n`;
+                    srtContent += `${entry.lyric}\n\n`;
+                }
+            });
+            return srtContent;
+        }
+
+        function downloadSRT(srtContent, filename = 'lyrics.srt') {
+            const blob = new Blob([srtContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.getElementById('downloadLink');
+            link.href = url;
+            link.download = filename;
+            link.style.display = 'block';
+        }
+
+        function addLyricEntry(lyric = '', start = 0, index) {
+            const end = start + 5; // Default end time is start + 5 seconds
+            const entries = document.getElementById('lyricEntries');
+            const entry = document.createElement('div');
+            entry.className = 'lyric-entry';
+            entry.innerHTML = `
+                <label>Lyric ${index}</label>
+                <textarea placeholder="e.g., When the night falls, shadows call" required>${lyric}</textarea>
+                <label>Start Time (MM:SS)</label>
+                <select class="start-time">${generateTimestampOptions(start)}</select>
+                <label>End Time (MM:SS)</label>
+                <select class="end-time">${generateTimestampOptions(end)}</select>
+            `;
+            entries.appendChild(entry);
+        }
+
+        document.getElementById('loadLyrics').addEventListener('click', function() {
+            const input = document.getElementById('pasteInput').value.trim();
+            const lines = input.split('\n').filter(line => line.trim());
+            const entries = document.getElementById('lyricEntries');
+            entries.innerHTML = ''; // Clear existing entries
+            lines.forEach((lyric, index) => {
+                const start = 10 + index * 5; // Start at 10s, increment by 5s
+                addLyricEntry(lyric.trim(), start, index + 1);
+            });
+        });
+
+        document.getElementById('addLine').addEventListener('click', function() {
+            const entries = document.getElementById('lyricEntries');
+            const count = entries.children.length + 1;
+            const prevEntry = entries.lastElementChild;
+            let start = 10;
+            if (prevEntry) {
+                const prevEnd = parseFloat(prevEntry.querySelector('.end-time').value);
+                start = prevEnd || start;
+            }
+            addLyricEntry('', start, count);
+        });
+
+        document.getElementById('srtForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entries = document.querySelectorAll('.lyric-entry');
+            const lyricsData = [];
+
+            entries.forEach(entry => {
+                const lyric = entry.querySelector('textarea').value.trim();
+                const start = parseFloat(entry.querySelector('.start-time').value);
+                const end = parseFloat(entry.querySelector('.end-time').value);
+                if (lyric && !isNaN(start) && !isNaN(end)) {
+                    lyricsData.push({ lyric, start, end });
+                }
+            });
+
+            const srtContent = generateSRT(lyricsData);
+            document.getElementById('output').textContent = srtContent;
+            downloadSRT(srtContent);
+        });
+    </script></body></html>
